@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rick & Morty Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container header-inner">
+        <h1 id="brandTitle" class="brand">Rick & Morty Explorer</h1>
+        <form id="searchForm" class="search">
+          <input id="searchInput" class="input" type="search" placeholder="Buscar personajes (nombre)" aria-label="Buscar" />
+          <button class="btn" type="submit">Buscar</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="container app-main">
+      <section id="listSection" class="card-grid" aria-live="polite"></section>
+
+      <nav id="pagination" class="pagination" aria-label="Paginación">
+        <button id="prevPage" class="btn secondary" disabled>Anterior</button>
+        <span id="pageInfo" class="page-info">Página 1 de 1</span>
+        <button id="nextPage" class="btn secondary" disabled>Siguiente</button>
+      </nav>
+    </main>
+
+    <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-dialog" role="document">
+        <button class="modal-close" data-close aria-label="Cerrar">×</button>
+        <div id="modalContent" class="modal-content"></div>
+      </div>
+    </div>
+
+    <footer class="app-footer">
+      <div class="container">
+        <small>
+          Datos desde la API oficial. Ver documentación en 
+          <a href="https://rickandmortyapi.com/documentation" target="_blank" rel="noreferrer">rickandmortyapi.com</a>.
+        </small>
+      </div>
+    </footer>
+
+    <script src="../app/utils/dom.js"></script>
+    <script src="../app/services/api.js"></script>
+    <script src="../app/models/CharacterModel.js"></script>
+    <script src="../app/views/CharacterListView.js"></script>
+    <script src="../app/views/CharacterDetailView.js"></script>
+    <script src="../app/controllers/CharacterController.js"></script>
+  </body>
+  </html>
+
+
